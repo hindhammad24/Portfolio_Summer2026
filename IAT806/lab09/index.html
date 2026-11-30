@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Am I Cooked?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Am I Cooked?</h1>
+    <p>Drop the situation. Get a verdict.</p>
+
+    <input
+      id="key"
+      type="password"
+      placeholder="OpenRouter API key"
+      aria-label="OpenRouter API key"
+    />
+
+    <label for="situation">What happened?</label>
+    <input
+      id="situation"
+      placeholder="I waved back at someone waving behind me"
+      maxlength="300"
+    />
+    <button id="send">Am I cooked?</button>
+
+    <p
+      id="output"
+      role="status"
+      style="padding: 24px; border-radius: 12px; color: #222; background: #eee"
+    >
+      Your verdict goes here.
+    </p>
+
+    <h2>About this lab</h2>
+    <p>Model: OpenRouter — <code>nvidia/nemotron-3.5-super-vl:free</code></p>
+    <h3>Prompt</h3>
+    <pre id="prompt" style="white-space: pre-wrap"></pre>
+    <!-- Add your reflection here after trying WebLLM. -->
+
+    <script src="openrouter.js"></script>
+    <!-- <script type="module" src="webllm.js"></script> -->
+    <script>
+      const situationBox = document.querySelector("#situation");
+      const button = document.querySelector("#send");
+      const output = document.querySelector("#output");
+
+      const verdicts = {
+        fine: { label: "You’re fine 😌", color: "#d9f6dd" },
+        lowkey: { label: "Lowkey cooked 😬", color: "#fff0ab" },
+        cooked: { label: "Fully cooked 💀", color: "#ffd6df" },
+      };
+
+      const instructions = `You’re the funny friend in a group chat.
+Rate how awkward or chaotic the situation is.
+Use fine for harmless, lowkey for awkward, and cooked for a total mess.
+Reply in exactly two lines:
+On the first line, write only fine, lowkey, or cooked.
+On the second line, write one short, funny reaction in Gen Z slang.
+Roast the situation gently.`;
+
+      document.querySelector("#prompt").textContent =
+        instructions + "\n\nSituation: [what the player types]";
+
+      button.addEventListener("click", async () => {
+        const situation = situationBox.value.trim();
+        if (!situation) {
+          output.textContent = "Tell me what happened first.";
+          return;
+        }
+
+        button.disabled = true;
+        output.style.backgroundColor = "#eee";
+        output.textContent = "The group chat is typing…";
+
+        try {
+          const reply = await chat(
+            instructions + "\n\nSituation: " + situation,
+          );
+          const lines = reply.trim().split(/\r?\n/);
+          const rating = lines[0].trim().toLowerCase();
+          const reaction = lines[1]?.trim();
+
+          if (
+            !Object.hasOwn(verdicts, rating) ||
+            lines.length !== 2 ||
+            !reaction
+          ) {
+            output.textContent = "The group chat glitched. Try again.";
+            return;
+          }
+
+          const verdict = verdicts[rating];
+          output.textContent = `${verdict.label} — ${reaction}`;
+          output.style.backgroundColor = verdict.color;
+        } catch (error) {
+          output.textContent = `Couldn’t get a verdict. ${error.message}`;
+        } finally {
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
