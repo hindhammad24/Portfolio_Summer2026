@@ -26,9 +26,7 @@ for every object because each object follows the same interaction:
 change image, show information, and reset previous selections.
 */
 function openStudioInfo(button, img, hover, normal, text) {
-
   if (activeStudioObject === button) {
-
     img.src = normal;
     studioInfoCard.classList.remove("show");
     activeStudioObject = null;
@@ -36,12 +34,9 @@ function openStudioInfo(button, img, hover, normal, text) {
     return;
   }
 
-
   if (activeStudioObject) {
-
     activeStudioObject.click();
   }
-
 
   img.src = hover;
 
@@ -82,9 +77,18 @@ const artText = `
   <h2>Art & Creative Practice</h2>
   <p>Art was my first creative language and continues to influence how I approach design and technology.</p>
   <p>I enjoy acrylic painting, digital illustration, and mixed media creation.</p>
-  <p>Many projects begin with sketches and hand-drawn ideas.</p>
+  <p>Many projects begin with sketches and hand drawn ideas.</p>
   <p>Traditional art influences my design process.</p>
   <p>I enjoy combining physical and digital forms of making.</p>
+
+  <p>
+  I sell my handmade artwork through
+  <a href="withLoveHanooode/shop.html">WithLoveHanooode</a>.
+  Through my fundraiser, For Lebanon, With Love, I donate 100% of art
+  profits to Human Appeal’s REACH program.
+</p>
+
+  
 `;
 studioCanvas.addEventListener("mouseenter", () => {
   studioCanvasImg.src = canvasHover;
@@ -110,11 +114,9 @@ process is based on planning, sketching, and iteration.
 const studioBoard = document.querySelector(".studio-board");
 const boardImg = document.getElementById("boardImg");
 
-const boardNormal =
-  "assets/desk/board.webp";
+const boardNormal = "assets/desk/board.webp";
 
-const boardHover =
-  "assets/desk/boardhover.webp";
+const boardHover = "assets/desk/boardhover.webp";
 
 const designText = `
   <h2>Design Skills</h2>
@@ -127,6 +129,7 @@ const designText = `
     <span>Information Architecture</span>
     <span>Design Systems</span>
     <span>Accessibility</span>
+    <span>Painter</span>
   </div>
   <h2>Tools & Methods</h2>
   <div class="skill-tags">
@@ -139,35 +142,27 @@ const designText = `
 `;
 
 if (studioBoard) {
-
   studioBoard.addEventListener("mouseenter", () => {
-
     boardImg.src = boardHover;
 
     studioInfoCard.innerHTML = designText;
 
     studioInfoCard.classList.add("show");
-
   });
-  
-  studioBoard.addEventListener("focus", () => {
 
+  studioBoard.addEventListener("focus", () => {
     boardImg.src = boardHover;
 
     studioInfoCard.innerHTML = designText;
 
     studioInfoCard.classList.add("show");
-
   });
 
   studioBoard.addEventListener("mouseleave", () => {
-
     boardImg.src = boardNormal;
 
     studioInfoCard.classList.remove("show");
-
   });
-
 }
 
 /* ..... CODING AND TECHNOLOGY INTERACTION ..... */
@@ -220,45 +215,34 @@ const laptopText = `
 `;
 
 studioLaptop.addEventListener("mouseenter", () => {
-
   laptopImg.src = laptopHover;
 
   studioInfoCard.innerHTML = laptopText;
 
-
   studioInfoCard.classList.add("show");
-
 });
 
 studioLaptop.addEventListener("focus", () => {
-
   laptopImg.src = laptopHover;
 
   studioInfoCard.innerHTML = laptopText;
 
   studioInfoCard.classList.add("show");
-
 });
 studioLaptop.addEventListener("mouseleave", () => {
-
   laptopImg.src = laptopNormal;
 
   studioInfoCard.classList.remove("show");
-
 });
 
 /* educaytion hover */
-const studioEducation =
-  document.querySelector(".studio-education");
+const studioEducation = document.querySelector(".studio-education");
 
-const educationImg =
-  document.getElementById("educationImg");
+const educationImg = document.getElementById("educationImg");
 
-const educationNormal =
-  "assets/desk/education.webp";
+const educationNormal = "assets/desk/education.webp";
 
-const educationHover =
-  "assets/desk/educationhover.webp";
+const educationHover = "assets/desk/educationhover.webp";
 
 const educationText = `
   <h2>Education</h2>
@@ -267,6 +251,12 @@ const educationText = `
     Currently pursuing a Bachelor of Science
     in Interactive Arts & Technology at
     Simon Fraser University.
+  </p>
+
+  <p>
+    On the accelerated master's pathway in Interactive Arts &amp; Technology.
+    I’m interested in making art installations that move, light up,
+    or respond to the people around them.
   </p>
 
   <div class="skill-tags">
@@ -290,33 +280,25 @@ const educationText = `
 `;
 
 studioEducation.addEventListener("mouseenter", () => {
-
   educationImg.src = educationHover;
 
   studioInfoCard.innerHTML = educationText;
 
-
   studioInfoCard.classList.add("show");
-
 });
 
 studioEducation.addEventListener("focus", () => {
-
   educationImg.src = educationHover;
 
   studioInfoCard.innerHTML = educationText;
 
-
   studioInfoCard.classList.add("show");
-
 });
 
 studioEducation.addEventListener("mouseleave", () => {
-
   educationImg.src = educationNormal;
 
   studioInfoCard.classList.remove("show");
-
 });
 
 /*chair*/
@@ -342,6 +324,7 @@ const careerText = `
 
   <h3>What Interests Me</h3>
 
+  
   <p>
     Bridging design and development to create
     meaningful user experiences.
@@ -351,36 +334,36 @@ const careerText = `
     Combining creativity, technology,
     and human-centered thinking.
   </p>
+
+  <p>
+  I want to make art installations that give people something to
+  interact with, like painted flowers that bloom, objects that
+  light up, or projections that respond to movement. I'm currently
+  exploring this through a flower installation that uses Arduino,
+  code, and physical mechanisms to move the petals.
+</p>
 `;
 
 studioChair.addEventListener("mouseenter", () => {
-
   chairImg.src = chairHover;
 
   studioInfoCard.innerHTML = careerText;
 
-
   studioInfoCard.classList.add("show");
-
 });
 
 studioChair.addEventListener("focus", () => {
-
   chairImg.src = chairHover;
 
   studioInfoCard.innerHTML = careerText;
 
-
   studioInfoCard.classList.add("show");
-
 });
 
 studioChair.addEventListener("mouseleave", () => {
-
   chairImg.src = chairNormal;
 
   studioInfoCard.classList.remove("show");
-
 });
 
 /* ..... MOBILE INTERACTION SUPPORT ..... */
@@ -396,7 +379,7 @@ const studioObjects = [
     img: studioCanvasImg,
     normal: canvasNormal,
     hover: canvasHover,
-    text: artText
+    text: artText,
   },
 
   {
@@ -404,7 +387,7 @@ const studioObjects = [
     img: boardImg,
     normal: boardNormal,
     hover: boardHover,
-    text: designText
+    text: designText,
   },
 
   {
@@ -412,7 +395,7 @@ const studioObjects = [
     img: laptopImg,
     normal: laptopNormal,
     hover: laptopHover,
-    text: laptopText
+    text: laptopText,
   },
 
   {
@@ -420,7 +403,7 @@ const studioObjects = [
     img: educationImg,
     normal: educationNormal,
     hover: educationHover,
-    text: educationText
+    text: educationText,
   },
 
   {
@@ -428,24 +411,17 @@ const studioObjects = [
     img: chairImg,
     normal: chairNormal,
     hover: chairHover,
-    text: careerText
-  }
+    text: careerText,
+  },
 ];
-
 
 let activeObject = null;
 
-
 studioObjects.forEach((object) => {
-
-
   object.button.addEventListener("click", (event) => {
-
     event.stopPropagation();
 
-
     if (activeObject === object) {
-
       object.img.src = object.normal;
 
       studioInfoCard.classList.remove("show");
@@ -455,53 +431,33 @@ studioObjects.forEach((object) => {
       return;
     }
 
-
     if (activeObject) {
-
-      activeObject.img.src =
-        activeObject.normal;
+      activeObject.img.src = activeObject.normal;
     }
-
 
     object.img.src = object.hover;
 
-    studioInfoCard.innerHTML =
-      object.text;
-
+    studioInfoCard.innerHTML = object.text;
 
     studioInfoCard.classList.add("show");
 
-
     activeObject = object;
-
   });
-
 });
 
-
-
 document.addEventListener("click", (event) => {
-
-
   if (
     !event.target.closest(".desk-group") &&
     !event.target.closest(".studio-info-card")
   ) {
-
     if (activeObject) {
-
-      activeObject.img.src =
-        activeObject.normal;
-
+      activeObject.img.src = activeObject.normal;
     }
-
 
     studioInfoCard.classList.remove("show");
 
     activeObject = null;
-
   }
-
 });
 
 /* ..... TRANSITION FROM STUDIO TO PROJECT EXHIBITION ..... */
@@ -523,18 +479,11 @@ function updateStudioTransition() {
 
   const rect = studioSection.getBoundingClientRect();
 
-  const scrollable =
-    studioSection.offsetHeight - window.innerHeight;
+  const scrollable = studioSection.offsetHeight - window.innerHeight;
 
-  const scrolled = Math.min(
-    Math.max(-rect.top, 0),
-    scrollable
-  );
+  const scrolled = Math.min(Math.max(-rect.top, 0), scrollable);
 
-  const progress =
-    scrollable > 0
-      ? scrolled / scrollable
-      : 0;
+  const progress = scrollable > 0 ? scrolled / scrollable : 0;
 
   /*
   The transition starts later in the scroll because users need time
@@ -542,15 +491,11 @@ function updateStudioTransition() {
   I intentionally delayed movement so interaction and discovery happen
   before navigation toward projects.
   */
-  const transitionStart = .55;
+  const transitionStart = 0.55;
 
   const movementProgress = Math.min(
-    Math.max(
-      (progress - transitionStart) /
-      (1 - transitionStart),
-      0
-    ),
-    1
+    Math.max((progress - transitionStart) / (1 - transitionStart), 0),
+    1,
   );
 
   /* Move the entire desk scene toward the left */
@@ -581,43 +526,28 @@ function updateStudioTransition() {
   similar to moving through an art gallery. */
   const signShift = (1 - movementProgress) * 20;
 
-  studioDesk.style.setProperty(
-    "--studio-desk-shift",
-    `${deskShift}vw`
-  );
+  studioDesk.style.setProperty("--studio-desk-shift", `${deskShift}vw`);
 
-  studioDirection.style.setProperty(
-    "--studio-sign-shift",
-    `${signShift}vw`
-  );
+  studioDirection.style.setProperty("--studio-sign-shift", `${signShift}vw`);
 
-  studioDirection.style.opacity =
-    Math.min(movementProgress * 1.6, 1);
-  studioDirection.classList.toggle(
-    "show",
-    movementProgress > .05
-  );
+  studioDirection.style.opacity = Math.min(movementProgress * 1.6, 1);
+  studioDirection.classList.toggle("show", movementProgress > 0.05);
 
   if (studioFeatured) {
-
-    studioFeatured.classList.toggle(
-      "show",
-      movementProgress > .45
-    );
-
+    studioFeatured.classList.toggle("show", movementProgress > 0.45);
   }
 
   /*
     Hide any open information card once the horizontal
     transition begins.
   */
-  if (movementProgress > .08) {
+  if (movementProgress > 0.08) {
     studioInfoCard.classList.remove("show");
   }
 }
 
 window.addEventListener("scroll", updateStudioTransition, {
-  passive: true
+  passive: true,
 });
 
 window.addEventListener("resize", updateStudioTransition);

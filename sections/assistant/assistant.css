@@ -113,3 +113,16 @@
 @media (prefers-reduced-motion: reduce) {
   .meet-hind .meet-hind-launcher, .meet-hind .meet-hind-face { animation: none; }
 }
+
+.meet-hind-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.meet-hind-pages a {
+  color: #722040;
+  text-decoration: underline;
+}
+.meet-hind-categories summary { cursor: pointer; color: #722040; }
+.meet-hind-categories nav { margin-top: 5px; }
+.meet-hind-source { display: block; font-weight: 600; color: #722040; }
