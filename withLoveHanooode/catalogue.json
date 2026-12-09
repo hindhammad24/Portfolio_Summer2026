@@ -88,6 +88,20 @@
   },
   "artworks": [
     {
+      "series": "",
+      "id": "HHH71",
+      "title": "Roses",
+      "category": "Ornament",
+      "status": "available",
+      "price": 5,
+      "size": "",
+      "shipping": "ornament",
+      "quantity": 1,
+      "alt": "Roses",
+      "description": "",
+      "image": "../assets/artworks/ornaments/roses.jpg"
+    },
+    {
       "series": "Winter",
       "id": "HHH58",
       "title": "One Last Run",
