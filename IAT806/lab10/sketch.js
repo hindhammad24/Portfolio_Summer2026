@@ -1,129 +1,130 @@
-// IAT 806 · In-class · 00 STARTER
-// ------------------------------------------------------------
-// Creatures that wander around, chase the mouse when it comes
-// close, and run away when you click near them.
-//
-// This sketch WORKS. That is not the question today.
-// The question is: what happens when we have to change it?
-// ------------------------------------------------------------
+// IAT 806 · Lab 10
+
+// every state a creature can be in
 const STATES = {
-  fleeing: "fleeing",
   wandering: "wandering",
   chasing: "chasing",
+  fleeing: "fleeing",
+  // State idea: creatures stumble for a moment after running away.
+  dizzy: "dizzy",
 };
 
-let creatures = [];
+const creatures = [];
 
 function setup() {
-  createCanvas(600, 400);
+  let canvas = createCanvas(600, 400);
+  canvas.parent("sketch-holder"); // put the canvas inside <div id="sketch-holder">
+
   for (let i = 0; i < 20; i++) {
-    let type;
-    if (random() < 0.5) {
-      type = "brave";
-    } else {
-      type = "timid";
-    }
-    creatures.push(new Creature(random(width), random(height), type));
+    creatures.push(
+      new Creature(random(width), random(height), randomPersonality()),
+    );
   }
 }
 
 function draw() {
   background(240);
+
+  const target = { x: mouseX, y: mouseY };
+
   for (let c of creatures) {
-    c.update();
-    c.show();
+    c.update(target);
+    c.show(target);
   }
 
   noStroke();
   fill(0);
   textSize(12);
-  text("move the mouse near them · click to scare them", 10, 20);
+  text("Move the mouse to lure them. Click nearby to scare them. Purple means dizzy.", 10, 20);
 }
 
 function mousePressed() {
+  if (mouseX < 0 || mouseX >= width || mouseY < 0 || mouseY >= height) return;
+
   for (let c of creatures) {
     if (dist(c.x, c.y, mouseX, mouseY) < 150) {
+      // State idea: start the timer so fleeing can end even at a wall.
       c.state = STATES.fleeing;
+      c.stateEndsAt = millis() + 1000;
     }
   }
 }
 
 class Creature {
-  constructor(x, y, type) {
+  constructor(x, y, personality) {
     this.x = x;
     this.y = y;
-    this.type = type;
+    this.personality = personality; // a Brave, a Timid, ... from personalities.js
     this.state = STATES.wandering;
+    // State idea: keep track of when fleeing or dizziness should end.
+    this.stateEndsAt = 0;
   }
 
-  update() {
-    let d = dist(this.x, this.y, mouseX, mouseY);
+  update(target) {
+    let d = dist(this.x, this.y, target.x, target.y);
 
     switch (this.state) {
-      // wandering
       case STATES.wandering:
-        this.x += random(-2, 2);
-        this.y += random(-2, 2);
+        this.wander();
         if (d < 100) {
-          // switch to chasing
           this.state = STATES.chasing;
         }
         break;
-      // fleeing
+
       case STATES.chasing:
-        if (this.type === "brave") {
-          this.x = lerp(this.x, mouseX, 0.05);
-          this.y = lerp(this.y, mouseY, 0.05);
-        } else if (this.type === "timid") {
-          this.x = lerp(this.x, mouseX, 0.015);
-          this.y = lerp(this.y, mouseY, 0.015);
-        }
+        this.personality.chase(this, target); // ask the personality
         if (d > 150) {
           this.state = STATES.wandering;
         }
         break;
-      // chasing
+
       case STATES.fleeing:
-        let angle = atan2(this.y - mouseY, this.x - mouseX);
-        if (this.type === "brave") {
-          this.x += cos(angle) * 2;
-          this.y += sin(angle) * 2;
-        } else if (this.type === "timid") {
-          this.x += cos(angle) * 5;
-          this.y += sin(angle) * 5;
+        this.personality.flee(this, target); // ask the personality
+        // State idea: switch from fleeing to dizzy for one second.
+        if (d > 200 || millis() >= this.stateEndsAt) {
+          this.state = STATES.dizzy;
+          this.stateEndsAt = millis() + 1000;
         }
-        if (d > 200) {
+        break;
+
+      // State idea: jitter in place until it is time to wander again.
+      case STATES.dizzy:
+        this.wander();
+        if (millis() >= this.stateEndsAt) {
           this.state = STATES.wandering;
         }
         break;
     }
 
+    // stay on the canvas
     this.x = constrain(this.x, 15, width - 15);
     this.y = constrain(this.y, 15, height - 15);
   }
 
-  show() {
+  // jitter around
+  wander() {
+    this.x += random(-2, 2);
+    this.y += random(-2, 2);
+  }
+
+  show(target) {
     stroke(0);
     strokeWeight(1);
+    // State idea: purple lets you see when a creature is dizzy.
     if (this.state === STATES.fleeing) {
       fill(255, 90, 90);
-    } else if (this.type === "brave") {
-      fill(255, 200, 0);
-    } else if (this.type === "timid") {
-      fill(140, 190, 255);
+    } else if (this.state === STATES.dizzy) {
+      fill(190, 140, 240);
+    } else {
+      fill(this.personality.color);
     }
     circle(this.x, this.y, 30);
 
-    // the eye looks at the mouse
-    let angle = atan2(mouseY - this.y, mouseX - this.x);
+    // the eye looks at the target
+    let angle = atan2(target.y - this.y, target.x - this.x);
     fill(255);
     circle(this.x + cos(angle) * 6, this.y + sin(angle) * 6, 12);
     fill(0);
     circle(this.x + cos(angle) * 8, this.y + sin(angle) * 8, 5);
-
-    // stop fleeing once we're far enough away
-    // if (this.isFleeing && dist(this.x, this.y, mouseX, mouseY) > 200) {
-
-    // }
   }
 }
