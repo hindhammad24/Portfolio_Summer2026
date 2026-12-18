@@ -89,6 +89,20 @@
   "artworks": [
     {
       "series": "",
+      "id": "HHH72",
+      "title": "In your presence",
+      "category": "Tech Art",
+      "status": "available",
+      "price": 450,
+      "size": "",
+      "shipping": "small",
+      "quantity": 1,
+      "alt": "In your presence",
+      "description": "Check out the interaction: \nhttps://www.instagram.com/share/F2Inrf-gm",
+      "image": "../assets/artworks/tech/in_your_presence.jpg"
+    },
+    {
+      "series": "",
       "id": "HHH71",
       "title": "Roses",
       "category": "Ornament",
