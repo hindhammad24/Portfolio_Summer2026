@@ -88,6 +88,20 @@
   },
   "artworks": [
     {
+      "series": "Palestine",
+      "id": "HHH77",
+      "title": "The dome of the Rock 1",
+      "category": "Ornament",
+      "status": "sold",
+      "price": 10,
+      "size": "",
+      "shipping": "ornament",
+      "quantity": 1,
+      "alt": "The dome of the Rock 1",
+      "description": "",
+      "image": "../assets/artworks/ornaments/the_dome_of_the_rock_1.jpg"
+    },
+    {
       "series": "Palestine Collection",
       "id": "HHH76",
       "title": "Masjid Al Aqsa and the Dome of the Rock",
