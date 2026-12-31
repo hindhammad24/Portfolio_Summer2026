@@ -88,6 +88,20 @@
   },
   "artworks": [
     {
+      "series": "",
+      "id": "HHH74",
+      "title": "Masjid al aqsa 2",
+      "category": "Ornament",
+      "status": "available",
+      "price": 10,
+      "size": "",
+      "shipping": "ornament",
+      "quantity": 1,
+      "alt": "Masjid al aqsa 2",
+      "description": "",
+      "image": "../assets/artworks/ornaments/masjid_al_aqsa_2.jpg"
+    },
+    {
       "series": "Palestine collection",
       "id": "HHH73",
       "title": "Masjid al aqsa 1",
