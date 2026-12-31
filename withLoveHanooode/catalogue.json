@@ -89,6 +89,20 @@
   "artworks": [
     {
       "series": "Palestine collection",
+      "id": "HHH84",
+      "title": "Promise of return",
+      "category": "Canvas",
+      "status": "available",
+      "price": 200,
+      "size": "12 * 16",
+      "shipping": "large",
+      "quantity": 1,
+      "alt": "Promise of return",
+      "description": "",
+      "image": "../assets/artworks/canvas/promise_of_return.jpg"
+    },
+    {
+      "series": "Palestine collection",
       "id": "HHH83",
       "title": "The dome of return v3",
       "category": "Canvas",
