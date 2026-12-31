@@ -89,6 +89,20 @@
   "artworks": [
     {
       "series": "Palestine collection",
+      "id": "HHH80",
+      "title": "The dome of the rock",
+      "category": "Ornament",
+      "status": "sold",
+      "price": 10,
+      "size": "",
+      "shipping": "ornament",
+      "quantity": 1,
+      "alt": "The dome of the rock",
+      "description": "",
+      "image": "../assets/artworks/ornaments/the_dome_of_the_rock.jpg"
+    },
+    {
+      "series": "Palestine collection",
       "id": "HHH79",
       "title": "The dome of the rock 3",
       "category": "Ornament",
