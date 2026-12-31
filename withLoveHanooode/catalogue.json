@@ -88,6 +88,20 @@
   },
   "artworks": [
     {
+      "series": "Palestine Collection",
+      "id": "HHH76",
+      "title": "Masjid Al Aqsa and the Dome of the Rock",
+      "category": "Canvas",
+      "status": "available",
+      "price": 10,
+      "size": "",
+      "shipping": "small",
+      "quantity": 1,
+      "alt": "Masjid Al Aqsa and the Dome of the Rock",
+      "description": "",
+      "image": "../assets/artworks/canvas/masjid_al_aqsa_and_the_dome_of_the_rock.jpg"
+    },
+    {
       "series": "Palestine collection",
       "id": "HHH75",
       "title": "Masjid Al Aqsa and the Dome of the Rock 1",
