@@ -89,6 +89,20 @@
   "artworks": [
     {
       "series": "Palestine collection",
+      "id": "HHH82",
+      "title": "The dome of return V1",
+      "category": "Canvas",
+      "status": "sold",
+      "price": 100,
+      "size": "8in * 10in",
+      "shipping": "small",
+      "quantity": 1,
+      "alt": "The dome of return V1",
+      "description": "",
+      "image": "../assets/artworks/canvas/the_dome_of_return_v1.jpg"
+    },
+    {
+      "series": "Palestine collection",
       "id": "HHH81",
       "title": "The dome of return",
       "category": "Canvas",
